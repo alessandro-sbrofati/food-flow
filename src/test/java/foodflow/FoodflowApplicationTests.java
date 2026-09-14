@@ -1,10 +1,10 @@
-package peacelife.com.FoodFlow;
+package foodflow;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class FoodFlowApplicationTests {
+class FoodflowApplicationTests {
 
 	@Test
 	void contextLoads() {

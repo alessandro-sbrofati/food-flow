@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Day {
-
+	private ObjectId dayId ; 
     private String name; 
     private List<Dish> foods = new ArrayList<>();
     private Macros totalDailyMacros ;

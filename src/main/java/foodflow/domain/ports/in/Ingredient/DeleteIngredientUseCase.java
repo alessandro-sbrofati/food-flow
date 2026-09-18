@@ -1,5 +1,11 @@
-package foodflow.domain.ports.in.IngredientsUseCases;
+package foodflow.domain.ports.in.Ingredient;
 
-public interface DeleteIngredientsUseCase {
 
+
+
+public interface DeleteIngredientUseCase {
+
+    public void DeleteIngredientById (String IngredientId ); 
+
+ 
 }

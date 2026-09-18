@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Dish {
-
+	private String  dishId; 
     private String dishName;
     private List<Ingredient> ingredients = new ArrayList<>(); 
     private Macros totalMacrosDish ;
@@ -12,12 +12,12 @@ public class Dish {
 
 
     
-	public Dish(String dishName, List<Ingredient> ingredients, Macros totalMacrosDish) {
+	public Dish(String dishName, List<Ingredient> ingredients, Macros totalMacrosDish, String dishId) {
+		this.dishId = dishId;
 		this.dishName = dishName;
 		this.ingredients = ingredients;
 		this.totalMacrosDish = totalMacrosDish;
 	}
-
 
 
 
@@ -58,6 +58,18 @@ public class Dish {
 
 	public void setTotalMacrosDish(Macros totalMacrosDish) {
 		this.totalMacrosDish = totalMacrosDish;
+	}
+
+
+
+	public String getDishId() {
+		return dishId;
+	}
+
+
+
+	public void setDishId(String dishId) {
+		this.dishId = dishId;
 	} 
 
 

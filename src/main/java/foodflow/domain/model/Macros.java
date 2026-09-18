@@ -2,6 +2,7 @@ package foodflow.domain.model;
 
 public class Macros {
 
+
 private double protein;
 private double carbohydrates;
 private double fats;

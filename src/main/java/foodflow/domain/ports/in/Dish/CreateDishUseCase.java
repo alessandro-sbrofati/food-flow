@@ -1,11 +1,9 @@
 package foodflow.domain.ports.in.Dish;
 
-import java.util.List;
-
-import foodflow.domain.model.Ingredient;
+import foodflow.domain.DTOs.DishDTOs.CreateDishRequestDTO;
 
 public interface CreateDishUseCase {
-    public void createDish (); 
+    public void createDish (CreateDishRequestDTO dishRequestDTO); 
     
 
 }

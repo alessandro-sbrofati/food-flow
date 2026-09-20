@@ -2,7 +2,7 @@ package foodflow.domain.DTOs.IngredientDTOs;
 
 import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
 import foodflow.domain.enums.IngredientType;
-import foodflow.domain.model.Macros;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

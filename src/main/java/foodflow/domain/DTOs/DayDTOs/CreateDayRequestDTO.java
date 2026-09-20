@@ -1,8 +1,9 @@
-package foodflow.domain.DTOs;
+package foodflow.domain.DTOs.DayDTOs;
 
 import java.util.List;
-import foodflow.domain.model.Dish;
-import foodflow.domain.model.Macros;
+
+import foodflow.domain.DTOs.DishDTOs.DishResponseDTO;
+import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -11,7 +12,8 @@ public record CreateDayRequestDTO(
     @NotBlank (message = "Coloca un nombre al dia")
     String dayName,
     
-    List<Dish> foods,
-    Macros totalDailyMacros
+    List<DishResponseDTO> foods,
+
+    MacrosDTO totalDailyMacros
 
 ) {}

@@ -5,13 +5,13 @@ import java.util.List;
 
 public class Week {
     private String weekname; 
-    private List<Dish> weeklyMealPlan = new ArrayList<>() ; 
+    private List<Day> weekDays = new ArrayList<>() ; 
     private Macros totalWeeklyMacros;
 
     
-	public Week(String weekname, List<Dish> weeklyMealPlan, Macros totalWeeklyMacros) {
+	public Week(String weekname, List<Day> weekDays, Macros totalWeeklyMacros) {
 		this.weekname = weekname;
-		this.weeklyMealPlan = weeklyMealPlan;
+		this.weekDays = weekDays;
 		this.totalWeeklyMacros = totalWeeklyMacros;
 	}
 
@@ -26,14 +26,6 @@ public class Week {
 	}
 
 
-	public List<Dish> getWeeklyMealPlan() {
-		return weeklyMealPlan;
-	}
-
-
-	public void setWeeklyMealPlan(List<Dish> weeklyMealPlan) {
-		this.weeklyMealPlan = weeklyMealPlan;
-	}
 
 
 	public Macros getTotalWeeklyMacros() {
@@ -43,6 +35,16 @@ public class Week {
 
 	public void setTotalWeeklyMacros(Macros totalWeeklyMacros) {
 		this.totalWeeklyMacros = totalWeeklyMacros;
+	}
+
+
+	public List<Day> getWeekDays() {
+		return weekDays;
+	}
+
+
+	public void setWeekDays(List<Day> weekDays) {
+		this.weekDays = weekDays;
 	} 
 
     

@@ -1,3 +1,9 @@
 spring:
   application:
     name: foodflow
+  data: 
+    mongodb: 
+      uri: mongodb://localhost:27017/foodflow
+      auto-index-creation: true
+
+

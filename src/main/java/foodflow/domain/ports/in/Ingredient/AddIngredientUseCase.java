@@ -3,6 +3,6 @@ package foodflow.domain.ports.in.Ingredient;
 import foodflow.domain.model.Macros;
 
 public interface AddIngredientUseCase {
-    public void createIngredient  (String IngredientName, Macros Macros) ;
+    public void createIngredient  (String IngredientName, Macros IngredientMacros) ;
 
 }

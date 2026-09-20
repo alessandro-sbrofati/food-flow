@@ -3,32 +3,34 @@ package foodflow.domain.model;
 import foodflow.domain.enums.IngredientType;
 public class Ingredient {
 	private String  ingredientId ;
-    private String ingridientName; 
+    private String ingredientName; 
     private IngredientType type; 
     private Macros macros ;
+	private double grams; 
 
 
 
 
     public Ingredient (String ingredientName , double grams , IngredientType type, Macros macros, String ingredientId) {
 		this.ingredientId = ingredientId; 
-        this.ingridientName = ingredientName; 
+        this.ingredientName = ingredientName; 
         this.type = type; 
         this.macros = macros; 
+		this.grams = grams; 
     }
 
 
 
 
-	public String getIngridientName() {
-		return ingridientName;
+	public String getIngredientName() {
+		return ingredientName;
 	}
 
 
 
 
-	public void setIngridientName(String ingridientName) {
-		this.ingridientName = ingridientName;
+	public void setIngredientName(String ingridientName) {
+		this.ingredientName = ingridientName;
 	}
 
 

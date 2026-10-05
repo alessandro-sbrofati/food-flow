@@ -1,4 +1,4 @@
-FROM mongo:8.0-noble
+FROM node:20-alpine AS build-stage
 
 WORKDIR /app
 
@@ -7,5 +7,6 @@ RUN mvn dependency:go-offline -B
 
 COPY src ./src
 RUN mvn package -DskipTests
+
 
 

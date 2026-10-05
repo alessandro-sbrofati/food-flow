@@ -3,7 +3,7 @@ import foodflow.domain.model.Ingredient;
 import java.util.List; 
 import java.util.Optional;
 
-public interface IngredientsRepositoryPort {
+public interface IngredientsRepositoryOutPort {
 
 Ingredient save (Ingredient ingredient); 
 void deleteById (String ingredientId);

@@ -1,9 +1,8 @@
-package foodflow.domain.dtos.WeekDTOs;
+package foodflow.domain.dtos.week;
 
 import java.util.List;
 
-import foodflow.domain.dtos.MacrostDTOs.MacrosDto;
-import foodflow.domain.dtos.MacrostDTOs.MacrosDto;
+import foodflow.domain.dtos.macros.MacrosDto;
 import foodflow.domain.model.Day;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

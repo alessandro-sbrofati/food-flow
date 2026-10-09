@@ -1,6 +1,6 @@
 package foodflow.domain.ports.in.Dish;
 
-import foodflow.domain.DTOs.DishDTOs.UpdateDishRequestDTO;
+import foodflow.domain.dtos.dish.UpdateDishRequestDTO;
 
 public interface UpdateDishByIdUseCase {
 

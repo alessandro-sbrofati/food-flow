@@ -1,6 +1,6 @@
 package foodflow.domain.ports.in.Ingredient;
 
-import foodflow.domain.DTOs.IngredientDTOs.IngredientResponseDTO;
+import foodflow.domain.dtos.ingredient.IngredientResponseDTO;
 
 import java.util.List;
 

@@ -19,12 +19,12 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain (HttpSecurity httpSecurity) {
 
-        return httpSecurity
-
-                .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(authRequest -> authRequest.requestMatchers("/auth/**").permitAll()
+        return httpSecurity.csrf(AbstractHttpConfigurer:: disable)
+                .authorizeHttpRequests( authRequest -> authRequest.requestMatchers("/auth/**").permitAll()
                         .anyRequest().authenticated())
-                .formLogin(withDefaults()).build();
+                .formLogin(withDefaults())
+                .build();
+
     }
 
 }

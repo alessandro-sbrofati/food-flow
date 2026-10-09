@@ -1,4 +1,4 @@
-package foodflow.domain.dtos.MacrostDTOs;
+package foodflow.domain.dtos.macros;
 
 import jakarta.validation.constraints.PositiveOrZero;
 

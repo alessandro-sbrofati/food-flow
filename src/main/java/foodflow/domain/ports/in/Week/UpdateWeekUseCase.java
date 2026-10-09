@@ -1,6 +1,6 @@
 package foodflow.domain.ports.in.Week;
 
-import foodflow.domain.DTOs.WeekDTOs.UpdateWeekRequestDTO;
+import foodflow.domain.dtos.week.UpdateWeekRequestDTO;
 
 public interface UpdateWeekUseCase {
 

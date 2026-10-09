@@ -1,9 +1,9 @@
-package foodflow.domain.dtos.DayDTOs;
+package foodflow.domain.dtos.day;
 
 import java.util.List;
 
-import foodflow.domain.DTOs.DishDTOs.DishResponseDTO;
-import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
+import foodflow.domain.dtos.dish.DishResponseDTO;
+import foodflow.domain.dtos.macros.MacrosDTO;
 
 public record DayResponseDto(
     String dayId,

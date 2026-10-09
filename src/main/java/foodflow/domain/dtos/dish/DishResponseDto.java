@@ -1,9 +1,9 @@
-package foodflow.domain.dtos.DishDTOs;
+package foodflow.domain.dtos.dish;
 
 import java.util.List;
 
-import foodflow.domain.DTOs.IngredientDTOs.IngredientResponseDTO;
-import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
+import foodflow.domain.dtos.ingredient.IngredientResponseDTO;
+import foodflow.domain.dtos.macros.MacrosDTO;
 
 public record DishResponseDto(
         String dishId,

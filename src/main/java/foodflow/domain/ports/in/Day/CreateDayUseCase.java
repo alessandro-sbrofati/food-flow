@@ -1,8 +1,8 @@
 package foodflow.domain.ports.in.Day;
-import foodflow.domain.dtos.day.CreateDayRequestDTO;
+import foodflow.domain.dtos.day.CreateDayRequestDto;
 
 
 public interface CreateDayUseCase {
-    public void createDay ( CreateDayRequestDTO requestDto);
+    public void createDay ( CreateDayRequestDto requestDto);
 
 }

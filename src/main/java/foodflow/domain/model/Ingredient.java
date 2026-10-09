@@ -1,6 +1,8 @@
 package foodflow.domain.model;
 
 import foodflow.domain.enums.IngredientType;
+import foodflow.exceptions.InvalidDomainRuleException;
+
 public class Ingredient {
 	private String  ingredientId ;
     private String ingredientName; 
@@ -11,16 +13,20 @@ public class Ingredient {
 
 
 
-    public Ingredient (String ingredientName , double grams , IngredientType type, Macros macros, String ingredientId) {
-		this.ingredientId = ingredientId; 
-        this.ingredientName = ingredientName; 
-        this.type = type; 
-        this.macros = macros; 
-		this.grams = grams; 
-    }
+	public Ingredient(String ingredientName, Macros macros, double grams) {
+		this.ingredientName = ingredientName;
+		macrosSumNotSuperateGrams();
+		this.macros = macros;
+		this.grams = grams;
+		this.type = macros.determineIngredientType();
+	}
 
+		public void macrosSumNotSuperateGrams (){
+            if ((macros.getCarbohydrates() + macros.getFats() + macros.getProtein()) > grams){
+				throw new InvalidDomainRuleException("Alimento con mas macronutrientes que gramos");
+			}
 
-
+        }
 
 	public String getIngredientName() {
 		return ingredientName;

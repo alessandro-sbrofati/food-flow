@@ -1,9 +1,9 @@
 package foodflow.domain.ports.in.Dish;
 
-import foodflow.domain.dtos.dish.CreateDishRequestDTO;
+import foodflow.domain.dtos.dish.CreateDishRequestDto;
 
 public interface CreateDishUseCase {
-    public void createDish (CreateDishRequestDTO dishRequestDTO); 
+    public void createDish (CreateDishRequestDto dishRequestDTO);
     
 
 }

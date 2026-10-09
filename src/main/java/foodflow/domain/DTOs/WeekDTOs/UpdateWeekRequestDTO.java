@@ -1,8 +1,8 @@
-package foodflow.domain.DTOs.WeekDTOs;
+package foodflow.domain.dtos.WeekDTOs;
 
 import java.util.List;
 
-import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
+import foodflow.domain.dtos.MacrostDTOs.MacrosDto;
 import foodflow.domain.model.Day;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public record UpdateWeekRequestDTO(
+public record UpdateWeekRequestDto(
     @Size(min = 3, max = 20, message = "Minimo 3 caracteres y Maximo 20")
     @NotBlank(message = "Coloca un nombre a la semana")
     String weekname,
@@ -20,7 +20,7 @@ public record UpdateWeekRequestDTO(
 
     @Valid
     @NotNull(message = "Los macros son obligatorios")
-    MacrosDTO totalWeeklyMacros
+    MacrosDto totalWeeklyMacros
 ) {
 
 }

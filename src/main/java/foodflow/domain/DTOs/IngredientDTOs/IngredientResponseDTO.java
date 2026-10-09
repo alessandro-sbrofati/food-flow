@@ -1,9 +1,9 @@
-package foodflow.domain.DTOs.IngredientDTOs;
+package foodflow.domain.dtos.IngredientDTOs;
 
 import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
 import foodflow.domain.enums.IngredientType;
 
-public record IngredientResponseDTO(
+public record IngredientResponseDto(
     String ingredientId,
     String ingredientName,
     double grams,

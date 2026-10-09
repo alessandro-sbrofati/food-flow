@@ -1,15 +1,15 @@
-package foodflow.domain.DTOs.WeekDTOs;
+package foodflow.domain.dtos.WeekDTOs;
 
 import java.util.List;
 
-import foodflow.domain.DTOs.DayDTOs.DayResponseDTO;
-import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
+import foodflow.domain.dtos.MacrostDTOs.MacrosDto;
+import foodflow.domain.dtos.MacrostDTOs.MacrosDto;
 
-public record WeekResponseDTO(
+public record WeekResponseDto(
     String weekId,
     String weekname,
-    List<DayResponseDTO> days,
-    MacrosDTO totalWeeklyMacros
+    List<foodflow.domain.dtos.DayDTOs.DayResponseDto> days,
+    MacrosDto totalWeeklyMacros
 ) {
 
 }

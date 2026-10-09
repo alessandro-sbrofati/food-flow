@@ -1,4 +1,4 @@
-package foodflow.domain.DTOs.DishDTOs;
+package foodflow.domain.dtos.DishDTOs;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 
-public record UpdateDishRequestDTO(
+public record UpdateDishRequestDto(
     @Size(min = 3, max = 30, message = "Minimo 3 caracteres y Maximo 30")
     @NotBlank(message = "Coloca un nombre al plato")
     String dishName,

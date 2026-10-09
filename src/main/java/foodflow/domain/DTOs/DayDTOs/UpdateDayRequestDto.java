@@ -1,4 +1,4 @@
-package foodflow.domain.DTOs.DayDTOs;
+package foodflow.domain.dtos.DayDTOs;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
 
 
-public record UpdateDayRequestDTO(
+public record UpdateDayRequestDto(
     @Size(min = 3, max = 20, message = "Minimo 3 caracteres y Maximo 20")
     @NotBlank(message = "Coloca un nombre al dia")
     String dayName,

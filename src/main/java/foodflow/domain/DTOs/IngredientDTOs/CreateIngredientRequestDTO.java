@@ -1,4 +1,4 @@
-package foodflow.domain.DTOs.IngredientDTOs;
+package foodflow.domain.dtos.IngredientDTOs;
 
 import foodflow.domain.DTOs.MacrostDTOs.MacrosDTO;
 import foodflow.domain.enums.IngredientType;
@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-public record CreateIngredientRequestDTO(
+public record CreateIngredientRequestDto(
 
     @Size(min = 2, max = 30, message = "Minimo 2 caracteres y Maximo 30")
     @NotBlank(message = "Coloca un nombre al ingrediente")

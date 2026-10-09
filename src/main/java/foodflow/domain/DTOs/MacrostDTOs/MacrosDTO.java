@@ -1,8 +1,8 @@
-package foodflow.domain.DTOs.MacrostDTOs;
+package foodflow.domain.dtos.MacrostDTOs;
 
 import jakarta.validation.constraints.PositiveOrZero;
 
-public record MacrosDTO(
+public record MacrosDto(
     
     @PositiveOrZero(message = "La proteína no puede ser negativa")
     double protein,

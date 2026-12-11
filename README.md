@@ -2,10 +2,19 @@
 
 # 🥗 FoodFlow API
 
-Un proyecto para aplicar de manera practica todo lo que he aprendido. Sigue en proceso y algunas funcionalidades pueden  no estar aplicadas.
 
----
+## 📖 Descripción
 
+El objetivo de esta app es darte libertad de gestionar tus comidas de una manera "modular". Puedes guardar ingredientes personalizados y con ellos crear platos, con los cuales puedes crear días ya predeterminados con las comidas que tú elijas y con esos días puedes organizar semanas enteras que podrás usar para organizar tus comidas semanales.
+
+## 🎯 Objetivo y Estado del Proyecto
+
+> Este proyecto es personal y lo uso como una manera de aplicar lo que he aprendido y mejorar.
+
+> 🚧 **Estado actual:** Está en desarrollo y puede que al momento de probarlo no funcione o algunas funcionalidades no estén aplicadas.
+
+-- 
+                                                         
 ## 🏗️ Arquitectura y Decisiones Técnicas
 
 El proyecto sigue una arquitectura hexagonal para aprender como funciona esta arquitectura:

@@ -2,7 +2,7 @@
 
 # 🥗 FoodFlow API
 
-Un proyecto para aplicar de manera practica todo lo aprendido. Sigue en proceso y algunas funcionalidades pueden  no estar aplicadas.
+Un proyecto para aplicar de manera practica todo lo que he aprendido. Sigue en proceso y algunas funcionalidades pueden  no estar aplicadas.
 
 ---
 

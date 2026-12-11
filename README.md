@@ -13,7 +13,7 @@ Este proyecto es personal y lo uso como una manera de aplicar lo que he aprendid
 
  🚧 **Estado actual:** Está en desarrollo y puede que al momento de probarlo no funcione o algunas funcionalidades no estén aplicadas.
 
--- 
+
                                                          
 ## 🏗️ Arquitectura y Decisiones Técnicas
 

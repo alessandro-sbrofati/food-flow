@@ -32,7 +32,7 @@ El proyecto sigue una arquitectura hexagonal para aprender como funciona esta ar
 
 * **Autenticación y Usuarios:** Registro e inicio de sesión seguro con generación y validación de tokens JWT.
 * **Gestión de Alimentos:** Creación, lista de alimentos creados, desglose de macronutrientes, calorías por porción / por día / por la semana en su totalidad.
-* **Registro Diario:** Registro diario de los alimentos consumidos, calculando automática mente la ingesta de macronutrientes 
+* **Registro Diario:** Registro diario de los alimentos consumidos, calculando automáticamente la ingesta de macronutrientes 
 * **Validación de Dominio:** Control de integridad de datos directamente en los modelos de dominio (evitando estados inválidos desde la creación).
 
 ---

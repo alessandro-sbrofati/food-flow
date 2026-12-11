@@ -9,9 +9,9 @@ El objetivo de esta app es darte libertad de gestionar tus comidas de una manera
 
 ## 🎯 Objetivo y Estado del Proyecto
 
-> Este proyecto es personal y lo uso como una manera de aplicar lo que he aprendido y mejorar.
+Este proyecto es personal y lo uso como una manera de aplicar lo que he aprendido y mejorar.
 
-> 🚧 **Estado actual:** Está en desarrollo y puede que al momento de probarlo no funcione o algunas funcionalidades no estén aplicadas.
+ 🚧 **Estado actual:** Está en desarrollo y puede que al momento de probarlo no funcione o algunas funcionalidades no estén aplicadas.
 
 -- 
                                                          

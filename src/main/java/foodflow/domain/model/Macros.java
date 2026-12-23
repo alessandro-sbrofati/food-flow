@@ -1,11 +1,11 @@
 package foodflow.domain.model;
 
 import foodflow.domain.enums.IngredientType;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.List;
-
+@Data
+@AllArgsConstructor
 public class Macros {
 
 private IngredientType ingredientType;
@@ -22,7 +22,8 @@ public Macros(double protein, double carbohydrates, double fats, Double calories
 	this.protein = protein;
 	this.carbohydrates = carbohydrates;
 	this.fats = fats;
-	this.calories = calories;
+	this.calories = calculateCalories();
+	this.ingredientType = determineIngredientType();
 }
 
 
@@ -38,65 +39,11 @@ public Macros(double protein, double carbohydrates, double fats, Double calories
  }
 
 
-public double getProtein() {
-	return protein;
-}
+ public double calculateCalories() {
+	return this.protein  * 4 + this.fats * 9 + this.carbohydrates * 4;
+ }
 
 
-
-
-
-public void setProtein(double protein) {
-	this.protein = protein;
-}
-
-
-
-
-
-public double getCarbohydrates() {
-	return carbohydrates;
-}
-
-
-
-
-
-public void setCarbohydrates(double carbohydrates) {
-	this.carbohydrates = carbohydrates;
-}
-
-
-
-
-
-public double getFats() {
-	return fats;
-}
-
-
-
-
-
-public void setFats(double fats) {
-	this.fats = fats;
-}
-
-
-
-
-
-public double getCalories() {
-	return calories;
-}
-
-
-
-
-
-public void setCalories(double calories) {
-	this.calories = calories;
-}
 
 
 

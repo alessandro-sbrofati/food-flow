@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Week {
     private String weekname; 
-    private List<Day> weekDays = new ArrayList<>() ; 
+    private List<Day> weekDays = new ArrayList<>() ;
     private Macros totalWeeklyMacros;
 
     

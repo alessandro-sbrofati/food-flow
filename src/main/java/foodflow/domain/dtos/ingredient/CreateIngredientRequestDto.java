@@ -17,9 +17,6 @@ public record CreateIngredientRequestDto(
     @Positive(message = "Los gramos deben ser mayores a 0")
     double grams,
 
-    @NotNull(message = "Selecciona un tipo de ingrediente")
-    IngredientType type,
-
     @NotNull(message = "Los macros son obligatorios")
     MacrosDto macros
 ) {

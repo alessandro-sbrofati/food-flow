@@ -4,9 +4,10 @@ import foodflow.domain.dtos.ingredient.CreateIngredientRequestDto;
 import foodflow.domain.dtos.ingredient.IngredientResponseDto;
 import foodflow.domain.dtos.ingredient.UpdateIngredientRequestDto;
 import foodflow.domain.model.Ingredient;
+import foodflow.infrastructure.output.persistence.mongodb.macros.MacrosMapper;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring" , uses = MacrosMapper.class)
 public interface IngredientMapper {
 
     IngredientResponseDto toResponseDto (Ingredient entity);

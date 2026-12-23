@@ -2,13 +2,15 @@ package foodflow.domain.model;
 
 import foodflow.domain.enums.IngredientType;
 import foodflow.exceptions.InvalidDomainRuleException;
+import lombok.Data;
 
+@Data
 public class Ingredient {
 	private String  ingredientId ;
     private String ingredientName; 
     private IngredientType type; 
     private Macros macros ;
-	private double grams; 
+	private double grams;
 
 
 
@@ -28,58 +30,7 @@ public class Ingredient {
 
         }
 
-	public String getIngredientName() {
-		return ingredientName;
-	}
 
-
-
-
-	public void setIngredientName(String ingridientName) {
-		this.ingredientName = ingridientName;
-	}
-
-
-
-
-	public IngredientType getType() {
-		return type;
-	}
-
-
-
-
-	public void setType(IngredientType type) {
-		this.type = type;
-	}
-
-
-
-
-	public Macros getMacros() {
-		return macros;
-	}
-
-
-
-
-	public void setMacros(Macros macros) {
-		this.macros = macros;
-	}
-
-
-
-
-	public String getIngredientId() {
-		return ingredientId;
-	}
-
-
-
-
-	public void setIngredientId(String ingredientId) {
-		this.ingredientId = ingredientId;
-	}
 
 
 

@@ -4,6 +4,6 @@ public interface ListDishUseCase {
 
     public void listAllDishes ();
 
-    public void findById (String dishId);
+
 
 }

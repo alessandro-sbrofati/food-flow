@@ -1,5 +1,6 @@
 package foodflow.application;
 
+import foodflow.application.validators.IngredientValidator;
 import foodflow.domain.dtos.ingredient.CreateIngredientRequestDto;
 import foodflow.domain.dtos.ingredient.IngredientResponseDto;
 import foodflow.domain.dtos.ingredient.UpdateIngredientRequestDto;
@@ -29,6 +30,7 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
 
     private final IngredientsRepositoryOutPort outPort;
     private final IngredientMapper mapper;
+    private final IngredientValidator validator;
 
 
     @Override
@@ -38,72 +40,85 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
         }
 
         Ingredient ingredient = mapper.toEntity(ingredientDto);
-        validateIngredientParameters(ingredient);
+
         outPort.save(ingredient);
 
 
+    }
+
+    @Override
+    public void deleteIngredientById(String ingredientId) {
+        outPort.findById(ingredientId)
+                .orElseThrow(() -> new ResourceNotFound("No se encontro el ingrediente con id: " + ingredientId));
+        outPort.deleteById(ingredientId);
+    }
+
+    @Override
+    public List<IngredientResponseDto> listAll() {
+
+        return outPort.findAll().stream().map(mapper::toResponseDto)
+                .toList();
+
+
+    }
+
+    @Override
+    public void updateIngredient(String ingredientId, UpdateIngredientRequestDto updateRequestDto) {
+
+        Ingredient ingredient = outPort.findById(ingredientId)
+                .orElseThrow(() -> new ResourceNotFound("El ingrediente con id " + ingredientId + "no fue encontrado"));
+
+        mapper.updateEntityFromDto(updateRequestDto, ingredient);
+
+        Macros macros = ingredient.getMacros();
+        macros.setCalories(calculateCalories(macros));
+        ingredient.setType(determineIngredientType(macros));
+
+        validator.validateIngredient(ingredient);
+
+
+    }
+
+    @Override
+    public IngredientResponseDto findIngredientByName(String ingredientName) {
+
+
+        Ingredient ingredient = outPort.findByName(ingredientName)
+                .orElseThrow(() -> new ResourceNotFound("El ingrediente con nombre" + ingredientName + " no fue encontrado"));
+
+        return mapper.toResponseDto(ingredient);
+
+
+    }
+
+
+    public IngredientType determineIngredientType(Macros macros) {
+        if (macros == null) {
+            throw new InvalidDomainRuleException("Los macros son obligatorios para determinar el tipo");
         }
 
-        @Override
-        public void DeleteIngredientById (String ingredientId){
-            outPort.findById(ingredientId)
-                    .orElseThrow(() -> new ResourceNotFound("No se encontro el ingrediente con id: " + ingredientId));
-            outPort.deleteById(ingredientId);
+        double protein = macros.getProtein();
+        double carbohydrates = macros.getCarbohydrates();
+        double fats = macros.getFats();
+
+        if (protein > carbohydrates && protein > fats) {
+            return IngredientType.PROTEIN;
+        } else if (carbohydrates > protein && carbohydrates > fats) {
+            return IngredientType.CARBOHYDRATES;
+        } else {
+            return IngredientType.FATS;
         }
+    }
 
-        @Override
-        public List<IngredientResponseDto> listAll () {
+    public double calculateCalories(Macros macros) {
 
-            return outPort.findAll().stream().map(mapper::toResponseDto)
-                    .toList();
+        double fatsCal = macros.getFats() * 9;
+        double proteinCal = macros.getProtein() * 4;
+        double carbohydratesCal = macros.getCarbohydrates() * 4;
 
-
-        }
-
-        @Override
-        public void UpdateIngredient (String ingredientId, UpdateIngredientRequestDto updateRequestDto){
-
-            Ingredient ingredient = outPort.findById(ingredientId)
-                    .orElseThrow(() -> new ResourceNotFound("El ingrediente con id " + ingredientId + "no fue encontrado"));
-
-            mapper.updateEntityFromDto(updateRequestDto, ingredient);
-
-            validateIngredientParameters(ingredient);
+        return fatsCal + proteinCal + carbohydratesCal;
 
 
-
-        }
-
-        @Override
-        public IngredientResponseDto FindIngredientByName (String ingredientName){
-
-
-            Ingredient ingredient = outPort.findByName(ingredientName)
-                    .orElseThrow(() -> new ResourceNotFound("El ingrediente con nombre" + ingredientName + " no fue encontrado"));
-
-            return mapper.toResponseDto(ingredient);
-
-
-        }
-
-    public void validateIngredientParameters(Ingredient ingredient) {
-        if (ingredient == null) {
-            throw new InvalidDomainRuleException("El ingrediente no puede ser null");
-        }
-
-        String name = ingredient.getIngredientName();
-        if (name == null || name.isBlank()) {
-            throw new InvalidDomainRuleException("El nombre del ingrediente no puede ser null o estar vacío");
-        }
-
-        String normalizedName = name.strip();
-        if (normalizedName.length() < 2 || normalizedName.length() > 30) {
-            throw new InvalidDomainRuleException("El nombre del ingrediente debe tener entre 2 y 30 caracteres");
-        }
-
-        if (ingredient.getGrams() < 0) {
-            throw new InvalidDomainRuleException("Los gramos del ingrediente deben ser mayor o igual a cero");
-        }
     }
 }
 

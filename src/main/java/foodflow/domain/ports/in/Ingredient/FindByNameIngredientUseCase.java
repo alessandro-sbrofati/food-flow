@@ -9,5 +9,5 @@ import java.util.Optional;
 public interface FindByNameIngredientUseCase {
 
 
-    public IngredientResponseDto FindIngredientByName (String ingredientName);
+    public IngredientResponseDto findIngredientByName (String ingredientName);
 }

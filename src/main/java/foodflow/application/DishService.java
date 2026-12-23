@@ -22,6 +22,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 
+import javax.crypto.Mac;
 import javax.management.relation.InvalidRoleInfoException;
 import java.util.List;
 
@@ -33,7 +34,15 @@ private DishMapper mapper;
 
     @Override
     public void createDish(CreateDishRequestDto dishRequestDTO) {
-        Dish plate  = mapper.toDomain(dishRequestDTO);
+        Dish dish  = mapper.toDomain(dishRequestDTO);
+
+        validateDishParameters(dish.getDishName() , dish.getIngredients());
+
+        List<Macros> macros = dish.getIngredients().stream().map( Ingredient::getMacros).toList();
+
+        dish.setTotalMacrosDish(calculateTotalMacrosDish(macros));
+
+
 
 
 
@@ -58,35 +67,32 @@ private DishMapper mapper;
 
     public void validateDishParameters (String dishName , List<Ingredient> ingredients)  {
 
-        if (dishName.length() < 3 || dishName.length() > 30 ){
+        if (dishName == null || dishName.length() < 3 || dishName.length() > 30 ){
             throw new InvalidDomainRuleException("El nombre tiene que tener entre 3 y 30 caracteres");
 
         }
 
-        List<Macros> macros = ingredients.stream()
-                .map(Ingredient::getMacros)
-                .toList();
-
-
-
-
-
-
-//        @Size(min = 3, max = 30, message = "Minimo 3 caracteres y Maximo 30")
-//        @NotBlank(message = "Coloca un nombre al plato")
-//        String dishName,
-//        @NotEmpty(message = "El plato necesita al menos un ingrediente")
-//        List<IngredientResponseDto> ingredietnList
-
-           //  Ingredient -> Macros
-
-//        private double protein;
-//        private double carbohydrates;
-//        private double fats;
-//        private double calories;
+        if (ingredients.isEmpty()){
+            throw new InvalidDomainRuleException("Un plato debe tener al menos un ingrediente");
+        }
     }
 
-    public void validateTotalMacrosCalories (Macros macros){
+    public Macros calculateTotalMacrosDish (List<Macros> macros) {
+        double totalProtein = macros.stream().mapToDouble(Macros::getProtein)
+                .sum();
+        double totalCarbohydrates = macros.stream().mapToDouble(Macros::getCarbohydrates)
+                .sum();
 
+        double  totalFats = macros.stream().mapToDouble(Macros::getFats)
+                .sum();
+
+
+        return Macros.builder()
+                .protein(totalProtein)
+                .carbohydrates(totalCarbohydrates)
+                .fats(totalFats)
+                .build();
     }
+
+
 }

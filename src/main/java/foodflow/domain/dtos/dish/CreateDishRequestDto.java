@@ -12,6 +12,6 @@ public record CreateDishRequestDto(
     @NotBlank(message = "Coloca un nombre al plato")
     String dishName,
     @NotEmpty(message = "El plato necesita al menos un ingrediente")
-    List<IngredientResponseDto> ingredietnList
+    List<IngredientResponseDto> ingredientList
 
 ){}

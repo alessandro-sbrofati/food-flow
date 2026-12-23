@@ -19,4 +19,5 @@ public interface IngredientMapper {
 
     IngredientMongoDocument toMongoDocument (Ingredient entity);
     Ingredient toDomain (IngredientMongoDocument mongoDocument);
+    Ingredient toEntityForDish (IngredientResponseDto responseDto);
 }

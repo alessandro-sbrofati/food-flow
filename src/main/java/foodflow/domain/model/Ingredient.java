@@ -17,22 +17,24 @@ public class Ingredient {
 
 	public Ingredient(String ingredientName, Macros macros, double grams) {
 		this.ingredientName = ingredientName;
-		macrosSumNotSuperateGrams();
 		this.macros = macros;
 		this.grams = grams;
 		this.type = macros.determineIngredientType();
+
 	}
 
-		public void macrosSumNotSuperateGrams (){
-            if ((macros.getCarbohydrates() + macros.getFats() + macros.getProtein()) > grams){
-				throw new InvalidDomainRuleException("Alimento con mas macronutrientes que gramos");
-			}
 
-        }
+
+}
+
+
+
+
+
 
 
 
 
 
     
-}
+

@@ -41,6 +41,7 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
 
         Ingredient ingredient = mapper.toEntity(ingredientDto);
 
+        validator.validateIngredient(ingredient);
         outPort.save(ingredient);
 
 
@@ -69,12 +70,14 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
                 .orElseThrow(() -> new ResourceNotFound("El ingrediente con id " + ingredientId + "no fue encontrado"));
 
         mapper.updateEntityFromDto(updateRequestDto, ingredient);
-
         Macros macros = ingredient.getMacros();
         macros.setCalories(calculateCalories(macros));
         ingredient.setType(determineIngredientType(macros));
 
         validator.validateIngredient(ingredient);
+
+        outPort.save(ingredient);
+
 
 
     }

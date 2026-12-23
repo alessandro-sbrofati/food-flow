@@ -19,7 +19,7 @@ public class IngredientValidator {
 
         validateName(ingredient.getIngredientName());
         validateGrams(ingredient.getGrams());
-        validateMacros(ingredient.getMacros());
+        validateMacros(ingredient.getMacros(), ingredient.getGrams());
     }
     private  void validateName (String name ){
 
@@ -35,15 +35,29 @@ public class IngredientValidator {
         }
 
         private   void  validateGrams (double grams  ){
-            if (grams < 0) {
+            if (grams <= 0) {
                 throw new InvalidDomainRuleException("Los gramos del ingrediente deben ser mayor o igual a cero");
             }
+
         }
 
-        private void validateMacros(Macros macros){
-            if (macros.getProtein() < 0 || macros.getCarbohydrates() < 0 || macros.getFats() < 0) {
+        private void validateMacros(Macros macros, double grams ){
+        if (macros == null){
+            throw new InvalidDomainRuleException("Macros no puede ser null");
+
+
+        }
+            double protein = macros.getProtein();
+            double carbohydrates = macros.getCarbohydrates();
+            double fats = macros.getFats();
+        if (protein < 0 || carbohydrates < 0 || fats < 0) {
                 throw new InvalidDomainRuleException("Los macros no pueden ser negativos");
             }
+
+        else if (protein  + carbohydrates  + fats  > grams){
+            throw new InvalidDomainRuleException("Los macronutrientes no pueden superar la cantidad de gramos del ingredientes");
+        }
+
         }
 
 

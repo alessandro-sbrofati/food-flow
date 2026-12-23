@@ -4,10 +4,11 @@ import foodflow.domain.enums.IngredientType;
 import foodflow.domain.model.Ingredient;
 import foodflow.domain.model.Macros;
 import foodflow.exceptions.InvalidDomainRuleException;
+import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.Mac;
-
+@NoArgsConstructor
 @Component
 public class IngredientValidator {
 
@@ -55,7 +56,7 @@ public class IngredientValidator {
             }
 
         else if (protein  + carbohydrates  + fats  > grams){
-            throw new InvalidDomainRuleException("Los macronutrientes no pueden superar la cantidad de gramos del ingredientes");
+            throw new InvalidDomainRuleException("Los macronutrientes no pueden superar la cantidad de gramos del ingrediente");
         }
 
         }

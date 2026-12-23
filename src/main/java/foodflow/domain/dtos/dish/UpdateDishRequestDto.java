@@ -2,7 +2,7 @@ package foodflow.domain.dtos.dish;
 
 import java.util.List;
 
-import foodflow.domain.dtos.ingredient.IngredientResponseDTO;
+import foodflow.domain.dtos.ingredient.IngredientResponseDto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -13,7 +13,7 @@ public record UpdateDishRequestDto(
     String dishName,
 
     @NotEmpty(message = "El plato necesita al menos un ingrediente")
-    List<IngredientResponseDTO> ingredientsList
+    List<IngredientResponseDto> ingredientsList
 ) {
 
 }

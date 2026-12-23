@@ -4,6 +4,6 @@ import foodflow.domain.dtos.dish.UpdateDishRequestDto;
 
 public interface UpdateDishByIdUseCase {
 
-    public void updateDishById (UpdateDishRequestDto updateDishDto);
+    public void updateDishById (String dishId , UpdateDishRequestDto updateDishDto);
 
 }

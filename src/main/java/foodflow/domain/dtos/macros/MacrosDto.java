@@ -11,10 +11,4 @@ public record MacrosDto(
     double carbohydrates,
 
     @PositiveOrZero(message = "Las grasas no pueden ser negativas")
-    double fats,
-
-    @PositiveOrZero(message = "Las calorías no pueden ser negativas")
-    int calories) {
-    
-
-}
+    double fats) {}

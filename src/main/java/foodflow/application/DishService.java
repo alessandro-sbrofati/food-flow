@@ -35,8 +35,8 @@ import java.util.List;
 @Service
 public class DishService implements CreateDishUseCase, DeleteDishUseCase, ListDishUseCase, UpdateDishByIdUseCase {
 
-private DishRepositoryOutPort outPort;
-private DishMapper mapper;
+private final DishRepositoryOutPort outPort;
+private final DishMapper mapper;
 private final DishValidator validator;
 
 
@@ -111,6 +111,5 @@ private final DishValidator validator;
                 .calories(totalCalories)
                 .build();
     }
-
 
 }

@@ -34,7 +34,7 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
 
 
     @Override
-    public void createIngredient(CreateIngredientRequestDto ingredientDto) {
+    public IngredientResponseDto createIngredient(CreateIngredientRequestDto ingredientDto) {
         if (outPort.findByName(ingredientDto.ingredientName()).isPresent()) {
             throw new DuplicatedResourceException("Dos ingredientes con el mismo nombre");
         }
@@ -42,7 +42,8 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
         Ingredient ingredient = mapper.toEntity(ingredientDto);
 
         validator.validateIngredient(ingredient);
-        outPort.save(ingredient);
+        return mapper.toResponseDto(outPort.save(ingredient));
+
 
 
     }
@@ -69,6 +70,13 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
         Ingredient ingredient = outPort.findById(ingredientId)
                 .orElseThrow(() -> new ResourceNotFound("El ingrediente con id " + ingredientId + "no fue encontrado"));
 
+        if (!updateRequestDto.ingredientName().isEmpty()){
+        outPort.findByName(updateRequestDto.ingredientName())
+                        .filter(found -> !found.getIngredientId().equalsIgnoreCase(ingredientId))
+                                .ifPresent(found -> {
+                                    throw new DuplicatedResourceException("El nombre que colocado ya esta en uso");
+                                });
+        }
         mapper.updateEntityFromDto(updateRequestDto, ingredient);
         Macros macros = ingredient.getMacros();
         macros.setCalories(calculateCalories(macros));

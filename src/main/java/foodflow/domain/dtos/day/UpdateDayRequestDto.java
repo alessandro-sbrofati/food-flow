@@ -2,7 +2,8 @@ package foodflow.domain.dtos.day;
 
 import java.util.List;
 
-import foodflow.domain.dtos.macros.MacrosDTO;
+
+import foodflow.domain.dtos.macros.MacrosDto;
 import foodflow.domain.model.Dish;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,7 +20,7 @@ public record UpdateDayRequestDto(
 
     @Valid
     @NotNull(message = "Los macros son obligatorios")
-    MacrosDTO totalDailyMacros
+    MacrosDto totalDailyMacros
 ) {
 
 }

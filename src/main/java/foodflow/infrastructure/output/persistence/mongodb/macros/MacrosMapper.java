@@ -8,4 +8,5 @@ import org.mapstruct.Mapper;
 public interface MacrosMapper {
 
 Macros toEntity (MacrosDto macrosDto);
+
 }

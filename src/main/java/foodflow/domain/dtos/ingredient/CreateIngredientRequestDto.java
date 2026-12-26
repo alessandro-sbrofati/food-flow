@@ -1,8 +1,8 @@
 package foodflow.domain.dtos.ingredient;
 
 import foodflow.domain.dtos.macros.MacrosDto;
-import foodflow.domain.enums.IngredientType;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -16,7 +16,7 @@ public record CreateIngredientRequestDto(
 
     @Positive(message = "Los gramos deben ser mayores a 0")
     double grams,
-
+    @Valid
     @NotNull(message = "Los macros son obligatorios")
     MacrosDto macros
 ) {

@@ -1,7 +1,6 @@
 package foodflow.domain.dtos.ingredient;
 
 
-import foodflow.domain.dtos.macros.MacrosDTO;
 import foodflow.domain.dtos.macros.MacrosDto;
 import foodflow.domain.enums.IngredientType;
 import jakarta.validation.constraints.NotBlank;

@@ -3,14 +3,18 @@ package foodflow.application.validators;
 import foodflow.domain.enums.IngredientType;
 import foodflow.domain.model.Ingredient;
 import foodflow.domain.model.Macros;
+import foodflow.domain.ports.out.Ingredients.IngredientsRepositoryOutPort;
 import foodflow.exceptions.InvalidDomainRuleException;
+import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.Mac;
-@NoArgsConstructor
+
+@AllArgsConstructor
 @Component
 public class IngredientValidator {
+
 
 
     public void validateIngredient(Ingredient ingredient) {
@@ -24,7 +28,7 @@ public class IngredientValidator {
     }
     private  void validateName (String name ){
 
-        if (name == null || name.isBlank()) {
+        if (name == null ) {
             throw new InvalidDomainRuleException("El nombre del ingrediente no puede ser null o estar vacío");
         }
 
@@ -33,6 +37,7 @@ public class IngredientValidator {
         if (normalizedName.length() < 2 || normalizedName.length() > 30) {
             throw new InvalidDomainRuleException("El nombre del ingrediente debe tener entre 2 y 30 caracteres");
         }
+
         }
 
         private   void  validateGrams (double grams  ){

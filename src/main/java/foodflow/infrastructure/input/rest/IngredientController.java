@@ -6,6 +6,7 @@ import foodflow.domain.ports.in.Ingredient.AddIngredientUseCase;
 import foodflow.domain.ports.in.Ingredient.ListIngredientsUseCase;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,5 +29,7 @@ public class IngredientController {
     @PostMapping
     public ResponseEntity<IngredientResponseDto> createIngredient(@Valid @RequestBody CreateIngredientRequestDto dto){
         IngredientResponseDto responseDto = createIngredient.createIngredient(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(responseDto); 
     }
 }

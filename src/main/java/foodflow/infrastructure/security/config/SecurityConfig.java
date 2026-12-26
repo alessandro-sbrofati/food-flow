@@ -20,7 +20,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain (HttpSecurity httpSecurity) {
 
         return httpSecurity.csrf(AbstractHttpConfigurer:: disable)
-                .authorizeHttpRequests( authRequest -> authRequest.requestMatchers("/auth/**").permitAll()
+                .authorizeHttpRequests( authRequest -> authRequest.requestMatchers("/auth/**", "/api/**", "/error").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(withDefaults())
                 .build();

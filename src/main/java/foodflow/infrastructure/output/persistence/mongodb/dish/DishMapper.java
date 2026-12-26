@@ -7,7 +7,7 @@ import foodflow.domain.model.Dish;
 import foodflow.infrastructure.output.persistence.mongodb.ingredients.IngredientMapper;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring " , uses = IngredientMapper.class)
+@Mapper(componentModel = "spring", uses = IngredientMapper.class)
 public interface  DishMapper {
 
     Dish toDomain (CreateDishRequestDto requestDto);

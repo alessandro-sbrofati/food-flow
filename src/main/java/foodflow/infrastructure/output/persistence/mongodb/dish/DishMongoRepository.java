@@ -9,7 +9,7 @@ public interface DishMongoRepository extends MongoRepository<DishMongoDocument, 
 
 
 
-    Optional<Dish> findDishMongoDocumentByName(String dishName);
+    Optional<Dish> findDishMongoDocumentByDishName(String dishName);
 
 
 

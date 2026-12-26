@@ -11,7 +11,7 @@ import org.springframework.data.mongodb.core.mapping.MongoId;
 import java.util.ArrayList;
 import java.util.List;
 
-@Document(collation = "dishes")
+@Document(collection = "dishes")
 public class DishMongoDocument {
     @MongoId(FieldType.OBJECT_ID)
     private String  dishId;

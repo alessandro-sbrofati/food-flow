@@ -2,12 +2,13 @@ package foodflow.infrastructure.output.persistence.mongodb.ingredients;
 
 import foodflow.domain.enums.IngredientType;
 import foodflow.domain.model.Macros;
+import lombok.Data;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 import org.springframework.data.mongodb.core.mapping.FieldType;
 import org.springframework.data.mongodb.core.mapping.MongoId;
-
-@Document(collation = "ingredient")
+@Data
+@Document(collection = "ingredient")
 public class IngredientMongoDocument {
 
     @MongoId(FieldType.OBJECT_ID)

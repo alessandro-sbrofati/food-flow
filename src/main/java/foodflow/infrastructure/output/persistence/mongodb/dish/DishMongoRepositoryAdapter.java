@@ -15,7 +15,7 @@ public class DishMongoRepositoryAdapter implements DishRepositoryOutPort {
     @Override
     public Dish save(Dish dish) {
 
-        if (mongoRepository.findDishMongoDocumentByName(dish.getDishName()).isPresent()){
+        if (mongoRepository.findDishMongoDocumentByDishName(dish.getDishName()).isPresent()){
             throw new DuplicatedResourceException("Plato con el mismo nombre existente");
 
         }
@@ -47,6 +47,6 @@ public class DishMongoRepositoryAdapter implements DishRepositoryOutPort {
 
     @Override
     public Optional<Dish> findByName(String dishName) {
-        return mongoRepository.findDishMongoDocumentByName(dishName);
+        return mongoRepository.findDishMongoDocumentByDishName(dishName);
     }
 }

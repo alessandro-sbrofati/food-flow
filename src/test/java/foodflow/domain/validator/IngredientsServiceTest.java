@@ -10,7 +10,7 @@ import foodflow.domain.model.Ingredient;
 import foodflow.domain.model.Macros;
 import foodflow.domain.ports.out.Ingredients.IngredientsRepositoryOutPort;
 import foodflow.exceptions.DuplicatedResourceException;
-import foodflow.exceptions.ResourceNotFound;
+import foodflow.exceptions.ResourceNotFoundException;
 import foodflow.infrastructure.output.persistence.mongodb.ingredients.IngredientMapper;
 import foodflow.infrastructure.output.persistence.mongodb.macros.MacrosMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -75,7 +75,7 @@ class IngredientsServiceTest {
     void deleteIngredientById_throws_whenIngredientDoesNotExist() {
         when(outPort.findById("1")).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFound.class, () -> service.deleteIngredientById("1"));
+        assertThrows(ResourceNotFoundException.class, () -> service.deleteIngredientById("1"));
 
         verify(outPort, never()).deleteById(any());
     }
@@ -113,7 +113,7 @@ class IngredientsServiceTest {
     void updateIngredient_throws_whenIngredientDoesNotExist() {
         when(outPort.findById("1")).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFound.class, () -> service.updateIngredient("1", null));
+        assertThrows(ResourceNotFoundException.class, () -> service.updateIngredient("1", null));
 
         verify(outPort, never()).save(any());
     }
@@ -130,7 +130,7 @@ class IngredientsServiceTest {
     void findIngredientByName_throws_whenItDoesNotExist() {
         when(outPort.findByName("Pollo")).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFound.class, () -> service.findIngredientByName("Pollo"));
+        assertThrows(ResourceNotFoundException.class, () -> service.findIngredientByName("Pollo"));
     }
 
     @Test

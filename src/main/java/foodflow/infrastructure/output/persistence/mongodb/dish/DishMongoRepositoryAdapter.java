@@ -3,7 +3,7 @@ package foodflow.infrastructure.output.persistence.mongodb.dish;
 import foodflow.domain.model.Dish;
 import foodflow.domain.ports.out.Dish.DishRepositoryOutPort;
 import foodflow.exceptions.DuplicatedResourceException;
-import foodflow.exceptions.ResourceNotFound;
+import foodflow.exceptions.ResourceNotFoundException;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -26,7 +26,7 @@ public class DishMongoRepositoryAdapter implements DishRepositoryOutPort {
 
     @Override
     public void deleteById(String dishId) {
-        mongoRepository.findById(dishId).orElseThrow( () -> new ResourceNotFound("No se ha encontrado el plato con id " + dishId));
+        mongoRepository.findById(dishId).orElseThrow( () -> new ResourceNotFoundException("No se ha encontrado el plato con id " + dishId));
 
         mongoRepository.deleteById(dishId);
     }

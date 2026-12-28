@@ -12,7 +12,7 @@ import foodflow.domain.model.Macros;
 import foodflow.domain.ports.out.Dish.DishRepositoryOutPort;
 import foodflow.exceptions.InvalidDomainRuleException;
 import foodflow.exceptions.InvalidInputExeption;
-import foodflow.exceptions.ResourceNotFound;
+import foodflow.exceptions.ResourceNotFoundException;
 import foodflow.infrastructure.output.persistence.mongodb.dish.DishMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -76,7 +76,7 @@ class DishServiceTest {
     void deleteDishById_throws_whenDishDoesNotExist() {
         when(outPort.findById("1")).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFound.class, () -> service.deleteDishById("1"));
+        assertThrows(ResourceNotFoundException.class, () -> service.deleteDishById("1"));
 
         verify(outPort, never()).deleteById(any());
     }
@@ -113,7 +113,7 @@ class DishServiceTest {
     void updateDishById_throws_whenDishDoesNotExist() {
         when(outPort.findById("1")).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFound.class, () -> service.updateDishById("1", null));
+        assertThrows(ResourceNotFoundException.class, () -> service.updateDishById("1", null));
 
         verify(outPort, never()).save(any());
     }

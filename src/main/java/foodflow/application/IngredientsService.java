@@ -4,7 +4,6 @@ import foodflow.application.validators.IngredientValidator;
 import foodflow.domain.dtos.ingredient.CreateIngredientRequestDto;
 import foodflow.domain.dtos.ingredient.IngredientResponseDto;
 import foodflow.domain.dtos.ingredient.UpdateIngredientRequestDto;
-import foodflow.domain.dtos.macros.MacrosDto;
 import foodflow.domain.enums.IngredientType;
 import foodflow.domain.model.Ingredient;
 import foodflow.domain.model.Macros;
@@ -12,12 +11,8 @@ import foodflow.domain.ports.in.Ingredient.*;
 import foodflow.domain.ports.out.Ingredients.IngredientsRepositoryOutPort;
 import foodflow.exceptions.DuplicatedResourceException;
 import foodflow.exceptions.InvalidDomainRuleException;
-import foodflow.exceptions.ResourceNotFound;
+import foodflow.exceptions.ResourceNotFoundException;
 import foodflow.infrastructure.output.persistence.mongodb.ingredients.IngredientMapper;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +21,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @Service
-public class IngredientsService implements AddIngredientUseCase, DeleteIngredientUseCase, ListIngredientsUseCase, UpdateIngredientUseCase, FindByNameIngredientUseCase {
+public class IngredientsService implements AddIngredientUseCase, DeleteIngredientUseCase, ListIngredientsUseCase, UpdateIngredientUseCase, FindByNameIngredientUseCase, FindIngredientById {
 
     private final IngredientsRepositoryOutPort outPort;
     private final IngredientMapper mapper;
@@ -51,7 +46,7 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
     @Override
     public void deleteIngredientById(String ingredientId) {
         outPort.findById(ingredientId)
-                .orElseThrow(() -> new ResourceNotFound("No se encontro el ingrediente con id: " + ingredientId));
+                .orElseThrow(() -> new ResourceNotFoundException("No se encontro el ingrediente con id: " + ingredientId));
         outPort.deleteById(ingredientId);
     }
 
@@ -65,10 +60,10 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
     }
 
     @Override
-    public void updateIngredient(String ingredientId, UpdateIngredientRequestDto updateRequestDto) {
+    public IngredientResponseDto updateIngredient(String ingredientId, UpdateIngredientRequestDto updateRequestDto) {
 
         Ingredient ingredient = outPort.findById(ingredientId)
-                .orElseThrow(() -> new ResourceNotFound("El ingrediente con id " + ingredientId + "no fue encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("El ingrediente con id " + ingredientId + "no fue encontrado"));
 
         if (!updateRequestDto.ingredientName().isEmpty()){
         outPort.findByName(updateRequestDto.ingredientName())
@@ -84,7 +79,7 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
 
         validator.validateIngredient(ingredient);
 
-        outPort.save(ingredient);
+       return mapper.toResponseDto(outPort.save(ingredient));
 
 
 
@@ -95,11 +90,16 @@ public class IngredientsService implements AddIngredientUseCase, DeleteIngredien
 
 
         Ingredient ingredient = outPort.findByName(ingredientName)
-                .orElseThrow(() -> new ResourceNotFound("El ingrediente con nombre" + ingredientName + " no fue encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("El ingrediente con nombre" + ingredientName + " no fue encontrado"));
 
         return mapper.toResponseDto(ingredient);
 
 
+    }
+    public IngredientResponseDto findIngredientById (String ingredientId){
+        Ingredient ingredient = outPort.findById(ingredientId)
+                .orElseThrow(() -> new ResourceNotFoundException("No fue encontrado el ingrediente con id: " + ingredientId));
+        return mapper.toResponseDto(ingredient);
     }
 
 

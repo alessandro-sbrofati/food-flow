@@ -6,11 +6,8 @@ import foodflow.domain.dtos.ingredient.UpdateIngredientRequestDto;
 import foodflow.domain.model.Ingredient;
 import foodflow.domain.ports.in.Ingredient.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +24,7 @@ public class IngredientController {
     private final FindIngredientById findIngredientById;
     private final DeleteIngredientUseCase deleteIngredientById;
     private final UpdateIngredientUseCase updateIngredientById;
+    private final FindIngredientByNameUseCase findIngredientByName;
 
     @GetMapping
     public ResponseEntity<List<IngredientResponseDto>> listAll(){
@@ -43,7 +41,7 @@ public class IngredientController {
 
 
     @GetMapping("/{ingredientId}")
-    public ResponseEntity<IngredientResponseDto> findIngredientById ( @PathVariable  String ingredientId){
+    public ResponseEntity<IngredientResponseDto> findIngredientById ( @PathVariable  @Pattern(regexp = "^[a-fA-F0-9]{24}$", message = "El id no es válido") String ingredientId){
 
         return  ResponseEntity.ok(findIngredientById.findIngredientById(ingredientId));
 
@@ -58,8 +56,14 @@ public class IngredientController {
 
     @PutMapping("/{ingredientId}")
     public ResponseEntity<IngredientResponseDto> updateIngredient(  @PathVariable String ingredientId , @Valid @RequestBody UpdateIngredientRequestDto updateRequestDto){
-       IngredientResponseDto updated = updateIngredientById.updateIngredient(ingredientId, updateRequestDto);
-        return  ResponseEntity.ok(updated);
+
+        return  ResponseEntity.ok(updateIngredientById.updateIngredient(ingredientId, updateRequestDto));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<IngredientResponseDto> findIngredientByName (@RequestParam String ingredientName){
+
+        return ResponseEntity.ok(findIngredientByName.findIngredientByName(ingredientName));
     }
 
 }

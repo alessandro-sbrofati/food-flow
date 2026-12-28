@@ -21,7 +21,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @Service
-public class IngredientsService implements AddIngredientUseCase, DeleteIngredientUseCase, ListIngredientsUseCase, UpdateIngredientUseCase, FindByNameIngredientUseCase, FindIngredientById {
+public class IngredientsService implements AddIngredientUseCase, DeleteIngredientUseCase, ListIngredientsUseCase, UpdateIngredientUseCase, FindIngredientByNameUseCase, FindIngredientById {
 
     private final IngredientsRepositoryOutPort outPort;
     private final IngredientMapper mapper;
